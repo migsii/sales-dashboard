@@ -1,0 +1,19 @@
+{
+	"/": [
+		"src/routes/+page.server.ts"
+	],
+	"/dashboard": [
+		"src/routes/dashboard/+page.server.ts"
+	],
+	"/demo": [],
+	"/demo/lucia": [
+		"src/routes/demo/lucia/+page.server.ts"
+	],
+	"/demo/lucia/login": [
+		"src/routes/demo/lucia/login/+page.server.ts"
+	],
+	"/demo/paraglide": [],
+	"/login": [
+		"src/routes/login/+page.server.ts"
+	]
+}
