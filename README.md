@@ -1,38 +1,76 @@
-# sv
+# Sales Dashboard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A specialized sales analytics solution designed for small to medium-sized retail businesses. This application provides a centralized platform to import historical sales data from Excel files and manage it within a robust PostgreSQL database, enabling store owners to track performance through a custom-built dashboard.
 
-## Creating a project
+## Key Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **Excel Data Integration:** Seamlessly import historical sales records directly from Excel files.
+- **Database Management:** Leverages Drizzle ORM to maintain clean, structured historical data in a PostgreSQL environment.
+- **Data-Driven Analytics:** Built to provide actionable insights into store performance and sales trends.
+- **Responsive Architecture:** Developed with SvelteKit and Tailwind CSS to ensure a professional user experience across devices.
 
-```sh
-# create a new project in the current directory
-npx sv create
+## Technical Specifications
 
-# create a new project in my-app
-npx sv create my-app
-```
+- **Frontend Framework:** SvelteKit
+- **Styling:** Tailwind CSS (v4) with Typography and Forms plugins
+- **Database Layer:** Drizzle ORM
+- **Database Host:** Neon (PostgreSQL)
+- **Data Processing:** SheetJS (xlsx)
+- **Testing Infrastructure:** Playwright (E2E) and Vitest (Unit)
+- **Authentication & Security:** Argon2 for password hashing
 
-## Developing
+## Prerequisites
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Before installation, ensure you have the following installed:
 
-```sh
-npm run dev
+- Node.js (version 22 or higher)
+- An active Neon PostgreSQL database connection
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+## Installation
 
-## Building
+1.  **Clone the repository:**
 
-To create a production version of your app:
+    ```bash
+    git clone [https://github.com/migsii/sales-dashboard.git](https://github.com/migsii/sales-dashboard.git)
+    cd sales-dashboard
+    ```
 
-```sh
-npm run build
-```
+2.  **Install dependencies:**
 
-You can preview the production build with `npm run preview`.
+    ```bash
+    npm install
+    ```
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+3.  **Configuration:**
+    Create a `.env` file in the root directory and define the necessary environment variables, including your database connection string.
+
+4.  **Database Setup:**
+    Initialize your database schema:
+
+    ```bash
+    npm run db:push
+    ```
+
+5.  **Development:**
+    Start the local development server:
+    ```bash
+    npm run dev
+    ```
+
+## Project Structure
+
+- `src/lib/server/db/`: Contains the database schema definitions and seeding scripts.
+- `src/`: Contains the core application routes and components.
+- `drizzle.config.ts`: Configuration file for Drizzle ORM.
+- `package.json`: Manages project dependencies and automation scripts.
+
+## Quality Assurance
+
+The project includes a comprehensive testing suite to ensure data integrity and application reliability:
+
+- **End-to-End Tests:** `npm run test:e2e`
+- **Unit Tests:** `npm run test:unit`
+
+## License
+
+This project is licensed under the MIT License.
